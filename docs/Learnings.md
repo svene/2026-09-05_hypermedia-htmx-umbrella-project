@@ -72,7 +72,7 @@ for the axes.
 9. **The dev loop is solvable cheaply.** In dev only: rebuild the JS bundle with
    esbuild and rebuild the JS context per request — no app restart. And **SSE
    beat WebSockets** for triggering browser reloads ("much cleaner").
-10. **htmx major version is worth keeping uniform across variants.** The 2 → 4
+10. **htmx (and Hono) major versions are worth keeping uniform across variants.** The 2 → 4
     upgrade happened late; the 2026 GraalVM/browser projects moved first, then the
     older 2025 Java variants + `hono-htmx` were retrofitted on 2026-09-05 (each
     from a shared `htmx4-upgrade-plan.md`); the Thymeleaf variant was built out
@@ -80,7 +80,12 @@ for the axes.
     majors add cognitive load when comparing variants. The
     2→4 diffs were small here — mainly the vendored script swap; where `hx-*` was
     used, quoting extended `from:` selectors and turning bare
-    `hx-trigger="click consume"` into `hx-on:click`.
+    `hx-trigger="click consume"` into `hx-on:click`. The same holds for **Hono**:
+    every Hono-using variant moved 4 → 5 together on 2026-12-11 (`hono` pinned to
+    5.0.1). Again a small diff — `hono/bun` became the separate `@hono/bun`
+    package, `tsconfig` needs `moduleResolution: "bundler"`, and Hono 5's
+    Node ≥ 22.12 moved the Docker build stages to `node:22`; the GraalJS-run
+    bundles needed no code change.
 
 ## Keeping a family of variants healthy
 
