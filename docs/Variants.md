@@ -46,6 +46,7 @@ name.
 | `2026-03-09_hypermedia-springboot-graalvm-hono-demo` | B · Person app | <https://github.com/svene/2026-03-09_hypermedia-springboot-graalvm-hono-demo> | 2026-03 |
 | `2026-03-15_hypermedia-quarkus-graalvm-hono-demo` | B · Person app | <https://github.com/svene/2026-03-15_hypermedia-quarkus-graalvm-hono-demo> | 2026-03 |
 | `2026-05-02_hypermedia-htmx-patterns-docs` | Docs tooling | <https://github.com/svene/2026-05-02_hypermedia-htmx-patterns-docs> | 2026-05 |
+| `2026-07-26_quarkus-hexagon-demo-mm-per-tech` | B · Other domain | <https://github.com/svene/2026-07-26_quarkus-hexagon-demo-mm-per-tech> | 2026-07 |
 | `2026-09-03_hypermedia-springboot-browser-hono` | B · Person app | <https://github.com/svene/2026-09-03_hypermedia-springboot-browser-hono> | 2026-09 |
 | `2026-09-03_hypermedia-quarkus-browser-hono` | B · Person app | <https://github.com/svene/2026-09-03_hypermedia-quarkus-browser-hono> | 2026-09 |
 
@@ -144,9 +145,9 @@ expressed*, not a real app. Ordered by era below.
 
 - **Role:** pattern showcase — the Hono/TS re-do of the hypermedia pattern course
   (same `m00`–`m05` module structure as the Qute variant).
-- **Stack:** [Hono](https://hono.dev/) on Bun, **htmx 4** (vendored under
-  `static/js/…`, upgraded from 2.0.8 on 2026-09-05, commit `3daf3da`), no Java at
-  all.
+- **Stack:** [Hono](https://hono.dev/) 5 on Bun (upgraded from Hono 4 on
+  2026-12-11), **htmx 4** (vendored under `static/js/…`, upgraded from 2.0.8 on
+  2026-09-05, commit `3daf3da`), no Java at all.
 - **Distinguishing idea:** two ways to produce HTML in Hono side by side — the
   `html``` tagged template (`.ts`) vs `hono/jsx` (`.tsx`) — with the tagged
   template emerging as the preferred style.
@@ -165,7 +166,7 @@ compare *where and how the HTML is produced and updated*. Ordered by era below.
 #### `2025-12-31-springboot-hono-poc`
 
 - **Role:** architecture PoC.
-- **Stack:** Browser → Spring Boot (Java, security, DB) → Hono (Node/Bun,
+- **Stack:** Browser → Spring Boot (Java, security, DB) → Hono 5 (Node/Bun,
   HTML only) over HTTP; htmx 4 + Alpine.
 - **Distinguishing idea:** keep all existing Spring Boot code, but replace the
   Java template engine with a **separate Hono process** that receives the view
@@ -176,7 +177,7 @@ compare *where and how the HTML is produced and updated*. Ordered by era below.
 #### `2026-01-24_hypermedia-dynapage-demo`
 
 - **Role:** demo app comparing htmx update strategies for one screen.
-- **Stack:** same two-process Spring Boot + Hono setup; docker-compose;
+- **Stack:** same two-process Spring Boot + Hono 5 setup; docker-compose;
   htmx 4 + Alpine + hyperscript.
 - **Distinguishing idea:** the same "dynamic page" (editable table with row edit
   and bulk delete) built **four ways**, as separate parts of the app:
@@ -197,7 +198,7 @@ compare *where and how the HTML is produced and updated*. Ordered by era below.
 #### `2026-03-07_springboot-graalvm-jsx-poc`
 
 - **Role:** PoC.
-- **Stack:** Spring Boot + GraalVM Polyglot running `hono/jsx` (`.tsx`) inside
+- **Stack:** Spring Boot + GraalVM Polyglot running `hono/jsx` (`.tsx`, Hono 5) inside
   the JVM; `javagen` step generates Java types from the TS view models.
 - **Distinguishing idea:** collapse the two-process bridge back into **one
   process** — the JS renderer runs in the JVM via GraalVM, so there is no second
@@ -212,7 +213,7 @@ compare *where and how the HTML is produced and updated*. Ordered by era below.
 
 - **Role:** full demo of the GraalVM-polyglot approach (Spring Boot).
 - **Stack:** Spring Boot 4 (Java 21, `JdbcClient`, Flyway/HSQLDB) + GraalVM
-  Polyglot 25 + **hono `html` tagged templates** bundled to one `ssr.js` by
+  Polyglot 25 + **hono 5 `html` tagged templates** bundled to one `ssr.js` by
   esbuild; htmx 4 + hyperscript; Playwright tests; Docker (GraalVM JDK runtime).
 - **Distinguishing idea:** despite the `jsx` in the name, **no JSX** — plain
   `(vm) => html``` functions, no virtual DOM, no `renderToString`. TS templates
@@ -224,7 +225,7 @@ compare *where and how the HTML is produced and updated*. Ordered by era below.
 
 - **Role:** the Quarkus twin of `2026-03-09` — same pattern, other framework.
 - **Stack:** Quarkus (JAX-RS, `@ConfigMapping`, `@Scheduled`, H2) + GraalVM
-  Polyglot + hono `html` templates; Playwright; native-image build files.
+  Polyglot + hono 5 `html` templates; Playwright; native-image build files.
 - **Distinguishing idea:** shows the GraalVM-SSR pattern is framework-agnostic;
   its `VARIANT-COMPARISON.md` records exactly what differs from the Spring Boot
   twin (framework idioms only) and what is deliberately kept aligned.
@@ -246,7 +247,7 @@ a gmavenplus script regenerate the `.ts` types/consts on `mvn package`).
 #### `2026-09-03_hypermedia-springboot-browser-hono`
 
 - **Role:** the browser-rendering variant of the Spring Boot / hono demo.
-- **Stack:** Spring Boot 4 (plain JDK 21, Spring MVC, `JdbcClient`) + hono `html`
+- **Stack:** Spring Boot 4 (plain JDK 21, Spring MVC, `JdbcClient`) + hono 5 `html`
   templates in the browser; htmx 4 + hyperscript + the `hono` extension;
   Playwright; Docker (`eclipse-temurin:21-jre`); SSE dev-reload.
 - **Distinguishing idea:** the view model goes over the wire as JSON, not HTML;
@@ -258,11 +259,32 @@ a gmavenplus script regenerate the `.ts` types/consts on `mvn package`).
 
 - **Role:** the Quarkus twin of the above.
 - **Stack:** Quarkus 3.32 (plain JDK 21, `quarkus-rest` + `quarkus-rest-jsonb`,
-  CDI, JDBC) + browser-side hono `html`; htmx 4; Playwright; native-image build
+  CDI, JDBC) + browser-side hono 5 `html`; htmx 4; Playwright; native-image build
   files; supports minification of the bundle.
 - **Distinguishing idea:** same browser-rendering pattern on Quarkus; built in
   numbered "slices"; keeps a `VARIANT-COMPARISON.md` against the Spring Boot twin.
-- **Status:** working (slices 1–5 done).
+- **Status:** working (slices 1–5 done). Since 2026-12 the general rules of this
+  approach live in [svene/2026-12-06_tta](https://github.com/svene/2026-12-06_tta)
+  (the Triptych architecture); this repo stays as the person-list demo that
+  illustrates them.
+
+
+### Triptych architecture demo (2026-07 →) — a different domain
+
+The browser-rendering pattern above, carried into a larger application: a
+supermarket inventory instead of the person app, so it is not directly
+comparable with the other Group B variants. The architecture it illustrates is
+defined in [svene/2026-12-06_tta](https://github.com/svene/2026-12-06_tta).
+
+#### `2026-07-26_quarkus-hexagon-demo-mm-per-tech`
+
+- **Role:** demo app for the Triptych architecture (TTA).
+- **Stack:** Quarkus (hexagonal; one Maven module per adapter technology:
+  PostgreSQL, MongoDB, Kafka, REST, SOAP) + hono 5 `html` templates rendered in
+  the browser; htmx 4 with SSE for live inventory updates; Playwright.
+- **Distinguishing idea:** the HTML UI is just one inbound adapter among many;
+  the domain core knows nothing about htmx or Hono.
+- **Status:** working; details: see the project.
 
 ---
 

@@ -6,7 +6,16 @@ the `docs/*.md` files were last written**. When a project gains new commits
 later, diff from the hash recorded here to see what the umbrella docs still
 need to catch up on.
 
-- Analysis date: **2026-09-12** (baseline re-synced to each project's current
+- Analysis date: **2026-12-11** (8 rows moved: every Hono-using project merged
+  a Hono 4 → 5 upgrade (PR #1 each) — `hono` pinned to 5.0.1, `@hono/bun` for
+  `serveStatic`, `moduleResolution: "bundler"`, `node:22` Docker build stages;
+  reflected as "Hono 5" in the `docs/Variants.md` stack lines and in
+  `docs/Learnings.md` #10. `hypermedia-quarkus-browser-hono` also gained a
+  pointer to `svene/2026-12-06_tta`, now home of the general rules — noted in
+  its `docs/Variants.md` status line. The 5 pure-Java pattern projects and the
+  docs project had no new commits. New row: `quarkus-hexagon-demo-mm-per-tech`,
+  the TTA demo (also on Hono 5), added to `docs/Variants.md`.)
+- Previous analysis date: **2026-09-12** (baseline re-synced to each project's current
   HEAD; the 2026-09-06 Thymeleaf build-out and the 2026-09-07 per-project
   `playwright/` additions (WP-T12) are reflected — neither changes doc-relevant
   content beyond what the umbrella docs already cover. The full WP22 rename —
@@ -42,15 +51,16 @@ need to catch up on.
 | `2025-08-23_hypermedia-patterns-jte-vc-htmx` | main | `edbc335` | 2026-09-12 | WP-T14 — renamed from `…_ssfe-patterns-jte-vc-htmx` |
 | `2025-08-23_hypermedia-patterns-thymeleaf-htmx` | main | `bb43829` | 2026-09-12 | WP-T21 follow-up — fixed 5 back-references to the renamed docs project (readme + 4 javadocs) |
 | `2025-12-21_hypermedia-patterns-quarkus-qute-htmx` | main | `6169029` | 2026-09-12 | Follow-up sweep — fixed a missed `SSFE-Patterns` display subtitle in `s03d04mpalayout.html` |
-| `2025-12-27_hypermedia-patterns-hono-htmx` | main | `3393f62` | 2026-09-12 | WP-T17 — renamed from `…_ssfe-patterns-hono-htmx` |
-| `2025-12-31-springboot-hono-poc` | main | `4e6f9aa` | 2026-09-05 | vendored bulma |
-| `2026-01-24_hypermedia-dynapage-demo` | main | `dc1d5e9` | 2026-09-12 | Follow-up — retitled `hono/README.md` (was recycled from the `springboot-hono-poc` fork-parent) |
-| `2026-03-07_springboot-graalvm-jsx-poc` | main | `fa71d84` | 2026-09-12 | WP-T19 follow-up — relative link to the renamed `…-graalvm-hono-demo` fixed; own title deliberately left (historical PoC) |
-| `2026-03-09_hypermedia-springboot-graalvm-hono-demo` | main | `0e6c0b3` | 2026-09-12 | WP-T19 rename + follow-up JSX→Hono title/wording fix in `readme.md` |
-| `2026-03-15_hypermedia-quarkus-graalvm-hono-demo` | main | `f23d547` | 2026-09-12 | WP-T20 rename + follow-up fix of a stale copy-pasted `README.md` title |
+| `2025-12-27_hypermedia-patterns-hono-htmx` | main | `d255d07` | 2026-12-11 | Hono 5 (PR #1): `hono` 5.0.1, `serveStatic` from `@hono/bun` 1.0.1 |
+| `2025-12-31-springboot-hono-poc` | main | `8c79dee` | 2026-12-11 | Hono 5 (PR #1): `hono` 5.0.1, `serveStatic` from `@hono/bun` 1.0.1 |
+| `2026-01-24_hypermedia-dynapage-demo` | main | `7a52c93` | 2026-12-11 | Hono 5 (PR #1): `hono` 5.0.1, `serveStatic` from `@hono/bun` 1.0.1 |
+| `2026-03-07_springboot-graalvm-jsx-poc` | main | `b5dbe6b` | 2026-12-11 | Hono 5 (PR #1): `hono` 5.0.1 pinned, lock files regenerated |
+| `2026-03-09_hypermedia-springboot-graalvm-hono-demo` | main | `5a8258d` | 2026-12-11 | Hono 5 (PR #1): `hono` 5.0.1 in the GraalJS `ssr.js` bundle; Docker build stage on `node:22` |
+| `2026-03-15_hypermedia-quarkus-graalvm-hono-demo` | main | `3073f00` | 2026-12-11 | Hono 5 (PR #1): `hono` 5.0.1 for the SSR bundle run in GraalJS |
 | `2026-05-02_hypermedia-htmx-patterns-docs` | main | `70d5605` | 2026-09-12 | Added the plain-JTE variant — `00_JTE` sidebar entry, `extract-jte-snippets.js`, 4 pages (with Claude) |
-| `2026-09-03_hypermedia-springboot-browser-hono` | main | `0a483c3` | 2026-09-12 | WP-T22 — renamed from `…_hda-springboot-browser-hono` |
-| `2026-09-03_hypermedia-quarkus-browser-hono` | main | `5b8da7f` | 2026-09-12 | WP-T23 — renamed from `…_hda-quarkus-browser-hono` (WP22 complete) |
+| `2026-07-26_quarkus-hexagon-demo-mm-per-tech` | main | `14050d7` | 2026-12-11 | Hono 5 (PR #1); first analysed here (TTA demo, supermarket domain) |
+| `2026-09-03_hypermedia-springboot-browser-hono` | main | `8da0f5c` | 2026-12-11 | Hono 5 (PR #1): `hono` 5.0.1 in the browser bundle; Docker build stage on `node:22` |
+| `2026-09-03_hypermedia-quarkus-browser-hono` | main | `73363ba` | 2026-12-11 | Hono 5 (PR #1); earlier, README/docs point to `svene/2026-12-06_tta` for the general rules |
 
 ## Refreshing the docs after upstream changes
 
