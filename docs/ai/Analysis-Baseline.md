@@ -13,8 +13,7 @@ need to catch up on.
   `docs/Learnings.md` #10. `hypermedia-quarkus-browser-hono` also gained a
   pointer to `svene/2026-12-06_tta`, now home of the general rules — noted in
   its `docs/Variants.md` status line. The 5 pure-Java pattern projects and the
-  docs project had no new commits. New row: `quarkus-hexagon-demo-mm-per-tech`,
-  the TTA demo (also on Hono 5), added to `docs/Variants.md`.)
+  docs project had no new commits.)
 - Previous analysis date: **2026-09-12** (baseline re-synced to each project's current
   HEAD; the 2026-09-06 Thymeleaf build-out and the 2026-09-07 per-project
   `playwright/` additions (WP-T12) are reflected — neither changes doc-relevant
@@ -58,7 +57,6 @@ need to catch up on.
 | `2026-03-09_hypermedia-springboot-graalvm-hono-demo` | main | `5a8258d` | 2026-12-11 | Hono 5 (PR #1): `hono` 5.0.1 in the GraalJS `ssr.js` bundle; Docker build stage on `node:22` |
 | `2026-03-15_hypermedia-quarkus-graalvm-hono-demo` | main | `3073f00` | 2026-12-11 | Hono 5 (PR #1): `hono` 5.0.1 for the SSR bundle run in GraalJS |
 | `2026-05-02_hypermedia-htmx-patterns-docs` | main | `70d5605` | 2026-09-12 | Added the plain-JTE variant — `00_JTE` sidebar entry, `extract-jte-snippets.js`, 4 pages (with Claude) |
-| `2026-07-26_quarkus-hexagon-demo-mm-per-tech` | main | `14050d7` | 2026-12-11 | Hono 5 (PR #1); first analysed here (TTA demo, supermarket domain) |
 | `2026-09-03_hypermedia-springboot-browser-hono` | main | `8da0f5c` | 2026-12-11 | Hono 5 (PR #1): `hono` 5.0.1 in the browser bundle; Docker build stage on `node:22` |
 | `2026-09-03_hypermedia-quarkus-browser-hono` | main | `73363ba` | 2026-12-11 | Hono 5 (PR #1); earlier, README/docs point to `svene/2026-12-06_tta` for the general rules |
 

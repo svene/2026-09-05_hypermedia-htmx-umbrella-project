@@ -46,7 +46,6 @@ name.
 | `2026-03-09_hypermedia-springboot-graalvm-hono-demo` | B · Person app | <https://github.com/svene/2026-03-09_hypermedia-springboot-graalvm-hono-demo> | 2026-03 |
 | `2026-03-15_hypermedia-quarkus-graalvm-hono-demo` | B · Person app | <https://github.com/svene/2026-03-15_hypermedia-quarkus-graalvm-hono-demo> | 2026-03 |
 | `2026-05-02_hypermedia-htmx-patterns-docs` | Docs tooling | <https://github.com/svene/2026-05-02_hypermedia-htmx-patterns-docs> | 2026-05 |
-| `2026-07-26_quarkus-hexagon-demo-mm-per-tech` | B · Other domain | <https://github.com/svene/2026-07-26_quarkus-hexagon-demo-mm-per-tech> | 2026-07 |
 | `2026-09-03_hypermedia-springboot-browser-hono` | B · Person app | <https://github.com/svene/2026-09-03_hypermedia-springboot-browser-hono> | 2026-09 |
 | `2026-09-03_hypermedia-quarkus-browser-hono` | B · Person app | <https://github.com/svene/2026-09-03_hypermedia-quarkus-browser-hono> | 2026-09 |
 
@@ -267,24 +266,6 @@ a gmavenplus script regenerate the `.ts` types/consts on `mvn package`).
   approach live in [svene/2026-12-06_tta](https://github.com/svene/2026-12-06_tta)
   (the Triptych architecture); this repo stays as the person-list demo that
   illustrates them.
-
-
-### Triptych architecture demo (2026-07 →) — a different domain
-
-The browser-rendering pattern above, carried into a larger application: a
-supermarket inventory instead of the person app, so it is not directly
-comparable with the other Group B variants. The architecture it illustrates is
-defined in [svene/2026-12-06_tta](https://github.com/svene/2026-12-06_tta).
-
-#### `2026-07-26_quarkus-hexagon-demo-mm-per-tech`
-
-- **Role:** demo app for the Triptych architecture (TTA).
-- **Stack:** Quarkus (hexagonal; one Maven module per adapter technology:
-  PostgreSQL, MongoDB, Kafka, REST, SOAP) + hono 5 `html` templates rendered in
-  the browser; htmx 4 with SSE for live inventory updates; Playwright.
-- **Distinguishing idea:** the HTML UI is just one inbound adapter among many;
-  the domain core knows nothing about htmx or Hono.
-- **Status:** working; details: see the project.
 
 ---
 
