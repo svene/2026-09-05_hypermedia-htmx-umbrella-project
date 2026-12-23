@@ -62,7 +62,7 @@ need to catch up on.
 | `2026-05-02_hypermedia-htmx-patterns-docs` | main | `70d5605` | 2026-09-12 | Added the plain-JTE variant — `00_JTE` sidebar entry, `extract-jte-snippets.js`, 4 pages (with Claude) |
 | `2026-09-03_hypermedia-springboot-browser-hono` | main | `8da0f5c` | 2026-12-11 | Hono 5 (PR #1): `hono` 5.0.1 in the browser bundle; Docker build stage on `node:22` |
 | `2026-09-03_hypermedia-quarkus-browser-hono` | main | `73363ba` | 2026-12-11 | Hono 5 (PR #1); earlier, README/docs point to `svene/2026-12-06_tta` for the general rules |
-| `2026-12-23_hypermedia-quarkus-jablona-demo` | main | `814486d` | 2026-12-23 | New variant: the person app on Jablona 0.1.0 |
+| `2026-12-23_hypermedia-quarkus-jablona-demo` | main | `5b20652` | 2026-12-23 | New variant: the person app on Jablona 0.1.0; four bugs of the original fixed, Apache 2.0 license |
 
 ## Refreshing the docs after upstream changes
 
