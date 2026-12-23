@@ -284,9 +284,10 @@ a gmavenplus script regenerate the `.ts` types/consts on `mvn package`).
   Java class in the build, so `javac` checks templates, view models, routes and
   event names together. One process, one language: no JS engine, no generated
   TypeScript, no JS bundle.
-- **Status:** working; sends the same HTML as `2026-03-15` (compared before that
-  one's Hono 5 upgrade). Its `FINDINGS.md` records what the port showed, with
-  numbers.
+- **Status:** working. The port sent the same HTML as `2026-03-15`; since then
+  four bugs of the original were fixed here, so the two differ slightly (edit
+  form, search, error statuses). Its `FINDINGS.md` records what the port showed,
+  with numbers.
 
 ---
 
