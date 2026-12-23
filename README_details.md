@@ -22,7 +22,8 @@ repository table:
   Thymeleaf, Qute, Hono).
 - **"Person" use-case apps** — the same small people/person domain
   application, one implementation per technology or architecture (two-process
-  Spring Boot + Hono, GraalVM polyglot, browser-side rendering).
+  Spring Boot + Hono, GraalVM polyglot, browser-side rendering, Java templates with
+  Jablona).
 - **Documentation tooling** — a separate Astro/Starlight site that extracts
   code snippets from the real variant source; not a variant itself.
 

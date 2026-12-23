@@ -37,6 +37,7 @@ technology* (Axis 2).
 | `2026-03-15_hypermedia-quarkus-graalvm-hono-demo` | B | Quarkus + GraalVM, Java + TS | in the JVM via GraalVM polyglot | Hono `html``` (`.ts`) | `hx-partial` / fragments | 4.0.0 |
 | `2026-09-03_hypermedia-springboot-browser-hono` | B | Spring Boot 4, plain JDK 21, Java + TS | **in the browser** (htmx `hono` extension) | Hono `html``` (`.ts`) | `/uiroute/*` returns `{route, vm}` JSON; fragment built client-side | 4.0.0 |
 | `2026-09-03_hypermedia-quarkus-browser-hono` | B | Quarkus 3.32, plain JDK 21, Java + TS | **in the browser** (htmx `hono` extension) | Hono `html``` (`.ts`) | `/uiroute/*` returns `{route, vm}` JSON; fragment built client-side | 4.0.0 |
+| `2026-12-23_hypermedia-quarkus-jablona-demo` | B | Quarkus 3.40, plain JDK 25, Java | in the JVM | Jablona `` html`…` `` (`.jablona`) | fragments + event-driven refresh | 4.0.0 |
 
 The `…thymeleaf-htmx` row was built out 2026-09-06 (with Claude) as the
 fragment/slot take on the same `m01/m03/m04/m05` course the Qute variant runs
@@ -48,11 +49,11 @@ start. Pattern write-ups live in `2026-05-02_hypermedia-htmx-patterns-docs`
 
 ## Axis 1 — Where the HTML is generated
 
-Four models, in the order they were tried:
+Four models, in the order they were first tried:
 
 | Model | Variants | Upside | Downside |
 |---|---|---|---|
-| **In-JVM Java template engine** | all 2025-08 + Qute | one process, one language, one build; mature tooling | template-engine ergonomics (path strings, tag rules, verbosity) |
+| **In-JVM Java template engine** | all 2025-08 + Qute; `…quarkus-jablona-demo` | one process, one language, one build; mature tooling (not yet for Jablona) | template-engine ergonomics (path strings, tag rules, verbosity); Jablona avoids most of these, but is young and self-maintained |
 | **Separate Hono process** (Browser → Java → Hono over HTTP, view model as JSON) | `springboot-hono-poc`, `dynapage-demo` | write HTML in TypeScript; keep all existing Java (security, DB); Hono used exactly like a template engine | two processes to run/deploy; a network hop; a cross-language JSON contract to keep in sync |
 | **GraalVM polyglot in the JVM** (JS renderer runs inside the JVM) | the three 2026-03 projects | TypeScript templates **without** a second process; one deployable | GraalVM runtime; a Java↔JS boundary to manage — a **`Context` is not thread-safe**, so a Context pool is mandatory, plus JSON-string passing and entry-function caching; JS bundle build step |
 | **In the browser** (htmx `hono` extension runs the templates client-side; `/uiroute/*` is a JSON API) | the two 2026-09 `…browser-hono` projects | plain JDK 21 — no GraalVM, no SSR process at all; server just serves JSON + a static shell; smallest server-side footprint | template code ships to and runs in the browser; first paint needs a JS round-trip; arguably crosses the line from "HTML over the wire" to "view model over the wire" |
@@ -63,7 +64,8 @@ all — simplest of all, but it abandons the Java investment.
 The trajectory: HTML built **on the server in the JVM** → **in a second process**
 → **back in the JVM via GraalVM** → **in the browser**. Each step moved the
 rendering further from the Java process; the last one removes server-side
-rendering entirely.
+rendering entirely. The Jablona variant (2026-12) goes back to the first model,
+with a template style taken from Hono.
 
 ## Axis 2 — View technology as a concept
 
@@ -72,7 +74,10 @@ rendering entirely.
   "server object that owns its URL and template". *Qute* is the same idea on
   Quarkus. *Thymeleaf* is the fragment/slot take — `th:fragment` / `th:replace` /
   `~{…}` fragment expressions, core Thymeleaf with no layout-dialect (built out
-  2026-09-06).
+  2026-09-06). *Jablona* is Java with one added expression, `` html`…${…}…` ``,
+  after Hono's tagged template: a template is a static Java method, composition
+  is a method call, and `javac` checks it all. It escapes by HTML context, which
+  is stricter than Hono.
 - **TypeScript.** Two styles, evaluated head-to-head across several projects:
   - `hono/jsx` (`.tsx`) — familiar JSX, a JSX runtime, virtual-DOM-ish.
   - `html``` tagged template (`.ts`) — plain functions `(vm) => html\`…\``,
@@ -85,7 +90,7 @@ rendering entirely.
 
 | Variants | Contract | How the type sync is handled |
 |---|---|---|
-| pure Java (2025-08, Qute) | none | n/a |
+| pure Java (2025-08, Qute, Jablona) | none | n/a |
 | pure Hono (`hono-htmx`) | none | n/a |
 | Java + separate Hono | view model as **JSON over HTTP** | tried zod + OpenAPI→Java codegen, reverted; then migrated to **Java→TS** (`springboot-hono-poc`) |
 | Java + GraalVM | in-process **Java↔JS** call, JSON string payload | early: generate Java view-model types from TS. Later reversed: **Java→TS** — Java owns the view models, route names and action URLs; TS consumes generated types/constants |
@@ -117,7 +122,8 @@ The direction of truth flipped over time: TypeScript-first → **Java-first**
 ## Axis 5 — Native image / deployment
 
 - The **Quarkus** variants (`…qute-htmx`, `…quarkus-graalvm-hono-demo`,
-  `…quarkus-browser-hono`) carry native-image build files.
+  `…quarkus-browser-hono`, `…quarkus-jablona-demo`) carry native-image build
+  files.
 - The **GraalVM polyglot** demos run on a GraalVM **JDK** (so GraalJS JIT-compiles
   the hot JS) but are **not** native images.
 - The two-process variants ship two runtimes (JVM + Bun/Node); Docker /
@@ -125,6 +131,11 @@ The direction of truth flipped over time: TypeScript-first → **Java-first**
 - The **`…browser-hono`** variants drop back to a **plain JDK 21** runtime
   (`eclipse-temurin:21-jre` in the Spring Boot Dockerfile) — no GraalVM, no second
   process; the only build-time extra is the esbuild bundle of `hx-hono.js`.
+- **`…quarkus-jablona-demo`** runs on a plain JDK 25 with one process and no JS
+  build at all; Node is needed only for the Playwright tests. Packaged, it is
+  30 MB against 93 MB for its GraalVM counterpart `2026-03-15` (measured
+  before the latter's Hono 5 upgrade, and with different Quarkus versions, 3.40
+  and 3.32).
 
 ---
 
@@ -179,6 +190,9 @@ three, moving between them is mostly swapping the glue — the browser-hono repo
 were made *from* the GraalVM demos by deleting the rendering layer. The choice is
 reversible, so it can follow the use case rather than being a one-way door.
 
+Jablona is outside this group: the markup and the view models carry over, but
+every `${…}` in a template has to be rewritten, in either direction.
+
 ---
 
 ## When each model makes sense
@@ -191,7 +205,8 @@ picker:
 |---|---|
 | Simplest possible stack, no Java constraint | pure Hono (`2025-12-27_…hono-htmx`) |
 | Stay entirely on the JVM, accept a Java template engine | JTE + View Components (Spring) or Qute (Quarkus) |
+| Stay entirely on the JVM, but write HTML in Hono's `html``` style — and a young, self-maintained template engine is acceptable | Jablona (`2026-12-23_hypermedia-quarkus-jablona-demo`) |
 | TypeScript HTML but you have a large Java codebase, and a second process is acceptable | separate Hono process (`springboot-hono-poc` pattern) |
 | TypeScript HTML, one Java codebase, **one** deployable, all rendering server-side | GraalVM polyglot (`2026-03-09` / `2026-03-15`) |
-| TypeScript HTML, one Java codebase, **plain JDK** (no GraalVM), server does only JSON — and shipping template code to the browser + a first-paint JS round-trip is acceptable | browser-side Hono (`2026-09-03_hda-*-browser-hono`) — the most recent direction |
+| TypeScript HTML, one Java codebase, **plain JDK** (no GraalVM), server does only JSON — and shipping template code to the browser + a first-paint JS round-trip is acceptable | browser-side Hono (`2026-09-03_hypermedia-*-browser-hono`) |
 | Any of the GraalVM / browser variants on Quarkus with native-image on the table | `2026-03-15_hypermedia-quarkus-graalvm-hono-demo` or `2026-09-03_hypermedia-quarkus-browser-hono` |
