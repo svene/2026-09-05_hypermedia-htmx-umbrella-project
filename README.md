@@ -12,7 +12,8 @@ documented in that variant's own project, not here.
 
 Over time these projects moved through several Java template engines and, later,
 to generating HTML with Hono — first in a separate server, then inside the JVM via
-GraalVM polyglot, and most recently in the browser. The date prefix in each
+GraalVM polyglot, then in the browser — and most recently back to Java templates,
+written in Hono's style. The date prefix in each
 project name marks when that experiment started and roughly tracks the learning
 journey.
 
@@ -32,7 +33,7 @@ Read in this order:
    and status. Start here.
 2. **[docs/History.md](docs/History.md)** — the chronological story: which
    concepts were adopted or dropped from one variant to the next, and why. Told
-   as 8 phases.
+   as 9 phases.
 3. **[docs/Variant-Comparison.md](docs/Variant-Comparison.md)** — the variants
    compared on fixed axes (where HTML is generated, view technology, the
    cross-language contract, dynamic-update style, native-image/deployment), then

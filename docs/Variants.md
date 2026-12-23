@@ -48,6 +48,7 @@ name.
 | `2026-05-02_hypermedia-htmx-patterns-docs` | Docs tooling | <https://github.com/svene/2026-05-02_hypermedia-htmx-patterns-docs> | 2026-05 |
 | `2026-09-03_hypermedia-springboot-browser-hono` | B · Person app | <https://github.com/svene/2026-09-03_hypermedia-springboot-browser-hono> | 2026-09 |
 | `2026-09-03_hypermedia-quarkus-browser-hono` | B · Person app | <https://github.com/svene/2026-09-03_hypermedia-quarkus-browser-hono> | 2026-09 |
+| `2026-12-23_hypermedia-quarkus-jablona-demo` | B · Person app | <https://github.com/svene/2026-12-23_hypermedia-quarkus-jablona-demo> | 2026-12 |
 
 Common ground across (almost) all variants: a **Hypermedia-Driven Application** —
 the browser swaps in HTML fragments with htmx, no SPA, no virtual DOM. HTML is
@@ -266,6 +267,26 @@ a gmavenplus script regenerate the `.ts` types/consts on `mvn package`).
   approach live in [svene/2026-12-06_tta](https://github.com/svene/2026-12-06_tta)
   (the Triptych architecture); this repo stays as the person-list demo that
   illustrates them.
+
+---
+
+### Java templates again (2026-12) — Jablona, HTML with Java inside
+
+#### `2026-12-23_hypermedia-quarkus-jablona-demo`
+
+- **Role:** the person app of `2026-03-15` with Java templates instead of
+  TypeScript and Hono on GraalVM.
+- **Stack:** Quarkus 3.40 (plain JDK 25, `quarkus-rest`, JDBC/H2, Flyway) +
+  [Jablona](https://github.com/svene/jablona) 0.1.0; htmx 4 + hyperscript +
+  Alpine; Playwright; native-image build files (native build not tried).
+- **Distinguishing idea:** Hono's `html``` style without leaving Java — a
+  `.jablona` file is Java plus the expression `` html`…${…}…` ``, translated to a
+  Java class in the build, so `javac` checks templates, view models, routes and
+  event names together. One process, one language: no JS engine, no generated
+  TypeScript, no JS bundle.
+- **Status:** working; sends the same HTML as `2026-03-15` (compared before that
+  one's Hono 5 upgrade). Its `FINDINGS.md` records what the port showed, with
+  numbers.
 
 ---
 

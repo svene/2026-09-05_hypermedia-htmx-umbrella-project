@@ -6,7 +6,10 @@ the `docs/*.md` files were last written**. When a project gains new commits
 later, diff from the hash recorded here to see what the umbrella docs still
 need to catch up on.
 
-- Analysis date: **2026-12-11** (8 rows moved: every Hono-using project merged
+- Analysis date: **2026-12-23** (one new row, `hypermedia-quarkus-jablona-demo`:
+  the person app with Java templates in Jablona — new catalog entry, comparison
+  rows and `docs/History.md` Phase 9. The other rows were not swept.)
+- Previous analysis date: **2026-12-11** (8 rows moved: every Hono-using project merged
   a Hono 4 → 5 upgrade (PR #1 each) — `hono` pinned to 5.0.1, `@hono/bun` for
   `serveStatic`, `moduleResolution: "bundler"`, `node:22` Docker build stages;
   reflected as "Hono 5" in the `docs/Variants.md` stack lines and in
@@ -59,6 +62,7 @@ need to catch up on.
 | `2026-05-02_hypermedia-htmx-patterns-docs` | main | `70d5605` | 2026-09-12 | Added the plain-JTE variant — `00_JTE` sidebar entry, `extract-jte-snippets.js`, 4 pages (with Claude) |
 | `2026-09-03_hypermedia-springboot-browser-hono` | main | `8da0f5c` | 2026-12-11 | Hono 5 (PR #1): `hono` 5.0.1 in the browser bundle; Docker build stage on `node:22` |
 | `2026-09-03_hypermedia-quarkus-browser-hono` | main | `73363ba` | 2026-12-11 | Hono 5 (PR #1); earlier, README/docs point to `svene/2026-12-06_tta` for the general rules |
+| `2026-12-23_hypermedia-quarkus-jablona-demo` | main | `814486d` | 2026-12-23 | New variant: the person app on Jablona 0.1.0 |
 
 ## Refreshing the docs after upstream changes
 

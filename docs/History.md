@@ -154,11 +154,30 @@ longer renders HTML at all — it crosses from "HTML over the wire" toward "view
 model over the wire". Still built as Spring Boot / Quarkus twins with a
 per-repo `VARIANT-COMPARISON.md`.
 
+## Phase 9 — Back to Java templates, in Hono's style (2026-12)
+
+`hypermedia-quarkus-jablona-demo` asks whether the `html``` style needs
+TypeScript at all. It is the person app of `hypermedia-quarkus-graalvm-hono-demo`
+with its templates in [Jablona](https://github.com/svene/jablona): Java plus one
+expression, `` html`…${…}…` ``, translated to a Java class in the build.
+
+- The markup moved over unchanged; only the `${…}` had to be rewritten. The app
+  sent the same HTML as its Hono counterpart.
+- **Gone:** the GraalVM Context pool, the JSON between Java and JS, the generated
+  TypeScript and the JS bundle. `javac` now checks the templates too, which
+  esbuild never did.
+- **The price:** a young template engine that is maintained by its author, with
+  its own build plugin and editor support. The templates cannot move to the
+  browser or to a Hono process without a rewrite.
+
+It returns to the model of Phase 1, one process and one language, without the
+path strings and tag rules that led away from it.
+
 ---
 
-## Where this stands (September 2026)
+## Where this stands (December 2026)
 
-The recent work shares a common core — **Java as the source of truth** (view
+The Java + Hono work shares a common core — **Java as the source of truth** (view
 models, route names, action URLs generated Java→TS), **Hono `html` tagged
 templates in `.ts`**, **htmx 4**, **SSE** live reload in dev — but there is **no
 single "final" architecture**. Three are considered valid, chosen per use case:
@@ -168,7 +187,10 @@ single "final" architecture**. Three are considered valid, chosen per use case:
 2. **Server-side via GraalVM polyglot** (`2026-03-09` / `2026-03-15`) — one
    process, HTML rendered in the JVM, GraalVM JDK at runtime.
 3. **Browser-side rendering** (`2026-09-03` pair) — plain JDK 21, server serves
-   JSON + a static shell, the templates run in the browser. The most recent step.
+   JSON + a static shell, the templates run in the browser.
+
+Beside them, **Jablona** (`2026-12-23`) covers the case where the templates may be
+Java: one process on a plain JDK, HTML rendered in the JVM.
 
 Which fits which use case: see "Architecture trade-offs" in
 [Variant-Comparison.md](Variant-Comparison.md).
@@ -176,10 +198,11 @@ Which fits which use case: see "Architecture trade-offs" in
 ## Throughlines
 
 - **Template-engine ergonomics** drove the whole journey — from JTE's tag rules,
-  through Qute, to "just write TypeScript".
+  through Qute, to "just write TypeScript" — and, with Jablona, that style back
+  in Java.
 - **Cross-language type sync** was the persistent tax of leaving the JVM: zod /
   OpenAPI codegen → TS→Java records → finally Java→TS generation with Java as the
-  single source of truth.
+  single source of truth. Jablona avoids it by not leaving the JVM.
 - **The dev loop** (no-restart reload) was a first-class concern at every phase;
   the answer converged on esbuild re-bundle + SSE.
 - **Same domain everywhere** keeps the variants honest and comparable.
@@ -189,8 +212,9 @@ Which fits which use case: see "Architecture trade-offs" in
   (Phase 5) removed without giving up TypeScript templates — though the
   two-process setup remains a valid option, not a dead end.
 - **Where rendering runs** kept moving away from the Java process: server JVM →
-  second process → back in the JVM (GraalVM) → the browser (Phase 8). The latest
-  step removes server-side HTML rendering — and the GraalVM dependency — entirely.
+  second process → back in the JVM (GraalVM) → the browser (Phase 8), which
+  removes server-side HTML rendering — and the GraalVM dependency — entirely.
+  Phase 9 renders in the server JVM again, without GraalVM.
   These are alternatives, not a strict upgrade path: each still suits some use
   cases.
 - **GraalVM `Context` is not thread-safe** — so the Context pool in the Phase 5/6
